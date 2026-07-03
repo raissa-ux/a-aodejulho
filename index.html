@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Operação Pé na Estrada • Cockpit de Vendas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght=300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght=400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf8f5;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+        .bg-road {
+            background-image: radial-gradient(#e5e7eb 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-road text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Topbar Temática -->
+    <header class="bg-gradient-to-r from-orange-600 via-amber-500 to-sky-600 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl animate-bounce">🏎️</span>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight uppercase">Operação Pé na Estrada</h1>
+                    <p class="text-xs font-semibold text-amber-100 uppercase tracking-widest">Campanha Especial de Férias • Julho</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex items-center space-x-2 bg-black/25 px-4 py-1.5 rounded-full border border-white/10 text-xs md:text-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="font-semibold tracking-wide">Status: Execução Ativa</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-8 w-full">
+        
+        <!-- Boas-vindas e Resumo Rápido -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-orange-100 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-5 pointer-events-none">
+                <i data-lucide="compass" class="w-64 h-64 text-orange-950"></i>
+            </div>
+            <div class="space-y-3 z-10 max-w-2xl">
+                <span class="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Foco: Família, Segurança e Conforto</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">Prepare sua loja para acelerar as vendas em Julho! 🌴🏖️</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Esta campanha conecta o desejo de férias em família com a necessidade imediata de um carro seguro, espaçoso e revisado. Use este cockpit para acompanhar tarefas, simular faturamento, apoiar seus vendedores e usar IA para decolar resultados.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto z-10">
+                <a href="#scripts" class="text-center bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-2xl font-bold shadow-md shadow-orange-500/20 transition duration-200 text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="message-square" class="w-4 h-4"></i> Scripts de Vendas
+                </a>
+                <a href="#ia-assist" class="text-center bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-2xl font-bold shadow-md transition duration-200 text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i> Perguntar à IA
+                </a>
+            </div>
+        </div>
+
+        <!-- Calculadora Comercial do Lojista -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100">
+            <div class="flex items-center space-x-3 mb-6 border-b border-slate-100 pb-4">
+                <div class="bg-emerald-100 p-2.5 rounded-2xl text-emerald-600">
+                    <i data-lucide="calculator"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">Simulador Financeiro de Estoque</h3>
+                    <p class="text-xs text-slate-500">Calcule o potencial de faturamento da campanha em sua loja</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Inputs -->
+                <div class="lg:col-span-5 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-150">
+                    <h4 class="font-bold text-sm text-slate-700 uppercase tracking-wide">Planejamento de Carros Reservados</h4>
+                    
+                    <!-- SUV Row -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Quantidade de SUVs</label>
+                            <div class="relative">
+                                <input type="number" id="calc-suv" value="4" min="0" oninput="calculateFinancials()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 pl-10 text-sm focus:outline-none focus:border-emerald-500">
+                                <i data-lucide="car-front" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Valor Médio SUV (R$)</label>
+                            <div class="relative">
+                                <input type="number" id="calc-suv-value" value="110000" min="0" step="1000" oninput="calculateFinancials()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 pl-10 text-sm focus:outline-none focus:border-emerald-500">
+                                <i data-lucide="dollar-sign" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sedan Row -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Qtd. de Sedãs</label>
+                            <div class="relative">
+                                <input type="number" id="calc-sedan" value="5" min="0" oninput="calculateFinancials()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 pl-10 text-sm focus:outline-none focus:border-emerald-500">
+                                <i data-lucide="car" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Valor Médio Sedã (R$)</label>
+                            <div class="relative">
+                                <input type="number" id="calc-sedan-value" value="85000" min="0" step="1000" oninput="calculateFinancials()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 pl-10 text-sm focus:outline-none focus:border-emerald-500">
+                                <i data-lucide="dollar-sign" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Rate -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Taxa Estimada de Conversão de Vendas (%)</label>
+                        <div class="relative">
+                            <input type="number" id="calc-conversion" value="30" min="1" max="100" oninput="calculateFinancials()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 pl-10 text-sm focus:outline-none focus:border-emerald-500">
+                            <i data-lucide="percent" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultados em Destaque -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 flex flex-col justify-center">
+                    <div class="bg-emerald-50/50 border border-emerald-100 p-5 rounded-2xl text-center space-y-1">
+                        <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Estoque Selecionado</span>
+                        <h4 id="calc-total-cars" class="text-3xl font-extrabold text-emerald-950">9 Carros</h4>
+                        <p class="text-[11px] text-emerald-600">Disponíveis para viagem nas férias</p>
+                    </div>
+                    <div class="bg-sky-50/50 border border-sky-100 p-5 rounded-2xl text-center space-y-1">
+                        <span class="text-xs font-bold text-sky-800 uppercase tracking-wide">Meta de Vendas (30%)</span>
+                        <h4 id="calc-sales-target" class="text-3xl font-extrabold text-sky-950">2.7 Unidades</h4>
+                        <p class="text-[11px] text-sky-600">Com base na taxa de conversão</p>
+                    </div>
+                    <div class="sm:col-span-2 bg-gradient-to-br from-emerald-600 to-teal-700 p-6 rounded-2xl text-white text-center shadow-md relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 opacity-10">
+                            <i data-lucide="trending-up" class="w-24 h-24"></i>
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-100">Faturamento Bruto Estimado</span>
+                        <h4 id="calc-revenue" class="text-3xl md:text-4xl font-extrabold mt-1">R$ 275.500</h4>
+                        <p id="calc-revenue-subtitle" class="text-xs text-emerald-100/80 mt-1">Cálculo baseado nos valores customizados informados</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Os 4 Pilares do Sucesso -->
+        <section class="space-y-6">
+            <h3 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="text-3xl">🛠️</span> Pilares de Execução da Campanha
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pilar 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-amber-100 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-amber-100 p-3 rounded-2xl text-amber-600">
+                            <i data-lucide="car"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">1. Seleção e Preparação do Estoque</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Nem todo veículo serve para viajar. Foque nos modelos que o cliente idealiza para a estrada com a família.
+                    </p>
+                    <div class="space-y-3 text-sm pt-2">
+                        <div class="bg-amber-50 p-3 rounded-xl border-l-4 border-amber-500">
+                            <strong class="text-amber-800 block mb-1">🔍 A Curadoria:</strong>
+                            Separe SUVs, Sedans médios/grandes, Station Wagons (Peruas) e Minivans. Carros compactos também entram, desde que tenham excelente economia de combustível.
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-xl border-l-4 border-amber-500">
+                            <strong class="text-amber-800 block mb-1">🛠️ O "Selo Revisado":</strong>
+                            Para dar segurança, faça uma revisão prévia em parceiros (óleo, filtros, freios, suspensão e pneus) nos carros selecionados.
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-xl border-l-4 border-amber-500">
+                            <strong class="text-amber-800 block mb-1">🏷️ O Visual:</strong>
+                            Coloque um adesivo discreto ou uma placa no teto/para-brisa dos carros escolhidos escrito: <span class="bg-amber-200 text-amber-900 font-bold px-1.5 py-0.5 rounded text-xs">🚗 Selecionado: Pronto para a Estrada</span>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-orange-100 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-orange-100 p-3 rounded-2xl text-orange-600">
+                            <i data-lucide="store"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">2. Ambientação do Showroom</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Quem entra na loja precisa respirar o clima de férias. Se parecer um dia de atendimento comum, a campanha perde força de impacto visual.
+                    </p>
+                    <div class="space-y-3 text-sm pt-2">
+                        <div class="bg-orange-50 p-3 rounded-xl border-l-4 border-orange-500">
+                            <strong class="text-orange-800 block mb-1">🧳 Cenografia Simples:</strong>
+                            Se houver um SUV de destaque na entrada, coloque malas de viagem decorativas ao lado dele ou no porta-malas aberto (mostrando a capacidade de carga real).
+                        </div>
+                        <div class="bg-orange-50 p-3 rounded-xl border-l-4 border-orange-500">
+                            <strong class="text-orange-800 block mb-1">🗺️ Mural de Destinos:</strong>
+                            Crie um mapa ou um painel na parede com fotos de destinos turísticos conhecidos da região (praia, montanha, interior) e a distância em km a partir da loja, mostrando que o carro novo chega lá fácil.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-sky-100 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-sky-100 p-3 rounded-2xl text-sky-600">
+                            <i data-lucide="megaphone"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">3. Estratégia de Divulgação</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        A comunicação deve focar nos problemas que as pessoas enfrentam ao viajar com carros antigos ou inadequados (o "perrengue").
+                    </p>
+                    <div class="space-y-3 text-sm pt-2">
+                        <div class="bg-sky-50 p-3 rounded-xl border-l-4 border-sky-500">
+                            <strong class="text-sky-800 block mb-1">📱 Redes Sociais:</strong>
+                            Use vídeos rápidos como o "Ganho do Perrengue" ou o "Tour do Porta-malas" para evidenciar a segurança da revisão e o espaço das malas.
+                        </div>
+                        <div class="bg-sky-50 p-3 rounded-xl border-l-4 border-sky-500">
+                            <strong class="text-sky-800 block mb-1">💬 WhatsApp Individual:</strong>
+                            Aborde os clientes que compraram há 2 ou 3 anos com uma mensagem personalizada sobre o momento de férias e a superavaliação do usado.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 4 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-100 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-emerald-100 p-3 rounded-2xl text-emerald-600">
+                            <i data-lucide="handshake"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">4. Fechamento Comercial</h4>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Para o cliente fechar o negócio hoje e não deixar para "depois das férias", use facilitadores que diminuam a dor do bolso na viagem.
+                    </p>
+                    <div class="space-y-3 text-sm pt-2">
+                        <div class="bg-emerald-50 p-3 rounded-xl border-l-4 border-emerald-500">
+                            <strong class="text-emerald-800 block mb-1">🎁 Combo Viagem sem Custos:</strong>
+                            Ofereça no kit de fechamento: Tanque Cheio, Tag de pedágio instalada com saldo, Seguro viagem ou assistência 24h por 1 ano.
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-xl border-l-4 border-emerald-500">
+                            <strong class="text-emerald-800 block mb-1">📅 Carência de Parcelas:</strong>
+                            Compre agora em Julho e pague a primeira parcela só em setembro/outubro (conforme condições das financeiras em 2026).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Central de IA da Campanha -->
+        <section id="ia-assist" class="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-12 -bottom-12 opacity-10">
+                <i data-lucide="sparkles" class="w-64 h-64"></i>
+            </div>
+            
+            <div class="relative z-10 space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-400 text-slate-950 p-2.5 rounded-2xl">
+                            <i data-lucide="brain-circuit"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold">Gideão o copiloto da sua loja e operação</h3>
+                            <p class="text-xs text-slate-300">Peça ideias adicionais, contorno de objeções ou scripts sob demanda</p>
+                        </div>
+                    </div>
+                    <span class="bg-amber-400 text-slate-950 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Gemini 2.5 Active</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wide mb-1.5">O que você deseja gerar?</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="ai-query" placeholder="Ex: '3 ideias de posts de Instagram sobre férias' ou 'Como contornar objeção de juros altos nas parcelas?'" class="flex-1 bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent">
+                            <button onclick="askAI()" id="btn-ask-ai" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3 rounded-2xl text-sm transition duration-150 flex items-center justify-center gap-2">
+                                <i data-lucide="sparkle" class="w-4 h-4"></i> Gerar Estratégia
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resposta da IA -->
+                    <div id="ai-response-box" class="hidden bg-white/5 border border-white/10 rounded-2xl p-5 relative">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
+                            <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> RESPOSTA GERADA
+                            </span>
+                            <button onclick="copyAIResult()" class="text-[11px] text-slate-300 hover:text-white flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+                            </button>
+                        </div>
+                        <div id="ai-response-text" class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scripts & Material de Comunicação -->
+        <section id="scripts" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Simulador de Vídeo (Opção 1) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-orange-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-orange-100 p-2.5 rounded-2xl text-orange-600">
+                            <i data-lucide="video"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-slate-900">Roteiro de Vídeo Ativo</h4>
+                            <p class="text-xs text-slate-500">Para Instagram e TikTok</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 bg-slate-100 p-3 rounded-xl mb-4">
+                        💡 <strong>Quem grava:</strong> Vendedor dinâmico estilo "selfie" ou com cinegrafista, posicionado ao lado de um SUV/Sedan com porta-malas aberto e malas dentro.
+                    </p>
+
+                    <!-- Player de Script Interativo -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-5 relative overflow-hidden h-[300px] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-xs text-slate-400 border-b border-white/10 pb-2 mb-3">
+                            <span>📱 PROMPTER SIMULADO</span>
+                            <span id="script-timer" class="bg-orange-500 text-white px-2 py-0.5 rounded font-mono font-bold">0 a 3s</span>
+                        </div>
+                        
+                        <!-- Conteúdo Dinâmico do Script -->
+                        <div class="flex-1 flex flex-col justify-center">
+                            <p id="script-highlight" class="text-amber-400 text-xs font-bold uppercase tracking-widest mb-1">[0 a 3s] O Gancho (Atenção total):</p>
+                            <p id="script-scene" class="text-[11px] text-slate-400 italic mb-2">Mostrar o porta-malas aberto com malas dentro</p>
+                            <p id="script-text" class="text-sm font-semibold leading-relaxed">
+                                "Você vai mesmo colocar a sua família na estrada nestas férias rezando para o carro antigo não dar problema no meio do caminho?"
+                            </p>
+                        </div>
+
+                        <!-- Controles de Navegação -->
+                        <div class="flex justify-between items-center mt-4 pt-3 border-t border-white/10">
+                            <button onclick="prevStep()" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition select-none">Anterior</button>
+                            <span id="script-progress" class="text-xs text-slate-400 font-mono">1 de 4</span>
+                            <button onclick="nextStep()" class="text-xs bg-orange-500 hover:bg-orange-600 px-3 py-1.5 rounded-lg font-bold transition select-none">Próximo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rodapé informativo do simulador -->
+                <div class="mt-4 pt-4 border-t border-slate-100 text-center">
+                    <p class="text-xs text-slate-500 italic">Dica: Pratique cronometrando os tempos para garantir dinamismo nas redes.</p>
+                </div>
+            </div>
+
+            <!-- Gerador de Mensagens do WhatsApp com Áudio IA (Opção 2) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-sky-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-sky-100 p-2.5 rounded-2xl text-sky-600">
+                            <i data-lucide="message-square"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-slate-900">Gerador de script para ligação / áudio</h4>
+                            <p class="text-xs text-slate-500">Personalize com exclusividade (Abordagem Direta)</p>
+                        </div>
+                    </div>
+
+                    <!-- Formulário de personalização -->
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nome do Cliente</label>
+                            <input type="text" id="input-cliente" value="Carlos" oninput="updateWhatsappScript()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Seu Nome (Vendedor)</label>
+                            <input type="text" id="input-vendedor" value="André" oninput="updateWhatsappScript()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nome da Loja</label>
+                            <input type="text" id="input-loja" value="Motors Premium" oninput="updateWhatsappScript()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Carro Atual do Cliente</label>
+                            <input type="text" id="input-carro" value="Corolla" oninput="updateWhatsappScript()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <!-- Caixa com o script gerado -->
+                    <div class="relative bg-sky-50/50 border border-sky-100 rounded-2xl p-5">
+                        <p id="whatsapp-preview" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium">
+                            <!-- Injetado dinamicamente via JS -->
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ações de Cópia e Geração de Áudio (TTS) -->
+                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-2 w-full md:w-auto">
+                        <button onclick="copyToClipboard()" class="flex-1 md:flex-none bg-sky-500 hover:bg-sky-600 text-white font-bold px-4 py-3 rounded-2xl flex items-center justify-center gap-2 text-xs transition shadow-md shadow-sky-500/20">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Copiar Texto
+                        </button>
+                        
+                        <!-- Novo Botão para Ouvir no Navegador com a IA -->
+                        <button onclick="playTTS()" id="btn-play-tts" class="flex-1 md:flex-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3 rounded-2xl flex items-center justify-center gap-2 text-xs transition shadow-md shadow-emerald-500/20">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i> Ouvir Exemplo IA
+                        </button>
+                    </div>
+                    <div id="tts-audio-player-container" class="hidden flex items-center gap-2 bg-slate-100 p-2 rounded-xl border border-slate-200 w-full md:w-auto justify-between">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider pl-1">Exemplo de Tom:</span>
+                        <audio id="tts-audio-player" controls class="h-8 max-w-[180px] sm:max-w-none"></audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dicas Bônus do Lojista -->
+        <section class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute right-0 top-0 opacity-10">
+                <i data-lucide="sparkles" class="w-64 h-64 text-white"></i>
+            </div>
+            <div class="relative z-10 space-y-4">
+                <span class="bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Direcionamento Exclusivo</span>
+                <h3 class="text-xl md:text-2xl font-bold">Dica Bônus de Execução Comercial</h3>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    Oriente os vendedores a <strong>não enviarem as mensagens como lista de transmissão fria</strong>. O sucesso da campanha é a exclusividade. Se o cliente perceber que você lembrou pessoalmente do carro dele, da família e dos planos de férias de julho, ele vai responder de forma muito receptiva.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4 text-xs text-amber-300 font-semibold">
+                    <span class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4"></i> Sem SPAM</span>
+                    <span class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4"></i> Abordagem Humanizada</span>
+                    <span class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4"></i> Supervalorização do Usado</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-100 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-slate-400 text-xs space-y-1">
+            <p>© 2026 - Campanha Operação Pé na Estrada • Desenvolvido para Concessionárias e Lojistas de Sucesso</p>
+            <p class="text-[10px] text-slate-300">Conectado aos modelos de IA Gemini para melhoria de inteligência e áudio da equipe.</p>
+        </div>
+    </footer>
+
+    <!-- Notificações Flutuantes (Toast) -->
+    <div id="copy-toast" class="fixed bottom-5 right-5 bg-emerald-600 text-white text-sm font-bold px-4 py-3 rounded-2xl shadow-xl border border-emerald-500 transition-all opacity-0 translate-y-10 pointer-events-none z-50 flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4"></i> <span id="toast-message">Texto copiado com sucesso!</span>
+    </div>
+
+    <!-- Lógica Interativa e Chamadas para a API Gemini -->
+    <script>
+        // Inicializa API Key padrão (conforme instruções, o ambiente provê a chave no runtime)
+        const apiKey = "";
+
+        // Inicializa Ícones Lucide
+        lucide.createIcons();
+
+        // Passos do Simulador de Vídeo
+        const scriptSteps = [
+            {
+                timer: "0 a 3s",
+                highlight: "[0 a 3 segundos] - O Gancho (Atenção total):",
+                scene: "(O vendedor começa mostrando o porta-malas aberto com duas ou três malas dentro)",
+                text: '"Você vai mesmo colocar a sua família na estrada nestas férias rezando para o carro antigo não dar problema no meio do caminho?"',
+                bg: "bg-orange-500"
+            },
+            {
+                timer: "3 a 10s",
+                highlight: "[3 a 10 segundos] - A Conexão com o Problema:",
+                scene: "(O vendedor entra no banco do motorista, liga o carro e aponta para o painel)",
+                text: '"Julho começou e não tem nada pior do que planejar a viagem dos sonhos e passar nervoso com espaço apertado, ar-condicionado que não gela ou aquele barulho estranho na suspensão que te deixa tenso a viagem inteira."',
+                bg: "bg-amber-500"
+            },
+            {
+                timer: "10 a 20s",
+                highlight: "[10 a 20 segundos] - A Solução (A Campanha):",
+                scene: "(Corta para imagens bonitas dos detalhes do carro: bancos de couro, central multimídia, espaço traseiro)",
+                text: '"É por isso que começou aqui na [Nome da Loja] a Operação Pé na Estrada. Nós separamos os melhores carros do nosso estoque, todos periciados, revisados de ponta a ponta e prontos para viajar amanhã mesmo se você quiser."',
+                bg: "bg-sky-500"
+            },
+            {
+                timer: "20 a 30s",
+                highlight: "[20 a 30 segundos] - A Oferta Irrecusável + Chamada para Ação:",
+                scene: "(O vendedor volta a aparecer, sorrindo, do lado de fora do carro)",
+                text: '"E tem mais: fechando o seu carro novo esta semana para curtir as férias, o tanque cheio e a tag de pedágio são por nossa conta. Chega de passar perrengue. Clique no link da bio ou mande uma mensagem agora mesmo, traga o seu usado para avaliação e viaje tranquilo!"',
+                bg: "bg-emerald-500"
+            }
+        ];
+
+        let currentScriptStep = 0;
+
+        function updateScriptUI() {
+            const step = scriptSteps[currentScriptStep];
+            const timerEl = document.getElementById("script-timer");
+            const highlightEl = document.getElementById("script-highlight");
+            const sceneEl = document.getElementById("script-scene");
+            const textEl = document.getElementById("script-text");
+            const progressEl = document.getElementById("script-progress");
+            const lojaInput = document.getElementById("input-loja").value || "[Nome da Loja]";
+
+            timerEl.innerText = step.timer;
+            timerEl.className = `${step.bg} text-white px-2 py-0.5 rounded font-mono font-bold transition-all`;
+            
+            highlightEl.innerText = step.highlight;
+            highlightEl.className = `text-xs font-bold uppercase tracking-widest mb-1 transition-colors`;
+            if (currentScriptStep === 0) highlightEl.classList.add("text-orange-400");
+            else if (currentScriptStep === 1) highlightEl.classList.add("text-amber-400");
+            else if (currentScriptStep === 2) highlightEl.classList.add("text-sky-400");
+            else if (currentScriptStep === 3) highlightEl.classList.add("text-emerald-400");
+
+            sceneEl.innerText = step.scene;
+            textEl.innerText = step.text.replace("[Nome da Loja]", lojaInput);
+            progressEl.innerText = `${currentScriptStep + 1} de 4`;
+        }
+
+        function nextStep() {
+            currentScriptStep = (currentScriptStep + 1) % scriptSteps.length;
+            updateScriptUI();
+        }
+
+        function prevStep() {
+            currentScriptStep = (currentScriptStep - 1 + scriptSteps.length) % scriptSteps.length;
+            updateScriptUI();
+        }
+
+        // WhatsApp Dinâmico
+        function updateWhatsappScript() {
+            const cliente = document.getElementById("input-cliente").value || "[Nome]";
+            const vendedor = document.getElementById("input-vendedor").value || "[Nome do Vendedor]";
+            const loja = document.getElementById("input-loja").value || "[Nome da Loja]";
+            const carro = document.getElementById("input-carro").value || "[Carro Atual do Cliente]";
+
+            const text = `Fala, *${cliente}*, tudo bem? Aqui é o *${vendedor}* da *${loja}*.
+
+Julho começou e eu sei que essa época de férias escolares faz a gente pensar em pegar a estrada e descansar com a família, né?
+
+Lembrei de você porque abrimos hoje a nossa campanha *Operação Pé na Estrada*. Nós selecionamos alguns modelos específicos de SUVs e carros de viagem aqui no pátio — todos revisados com foco em segurança para viagem, laudo aprovado e garantia.
+
+Como as vagas na oficina de entrega e as condições de financiamento diferenciadas são exclusivas para essa quinzena de férias, eu quis te avisar primeiro. Conseguimos pagar muito bem no seu *${carro}* na troca.
+
+Você tem planos de viajar com a família este mês? Se tiver, que tal passar aqui amanhã para tomar um café e dar uma olhada nos modelos prontos para rodar?`;
+
+            document.getElementById("whatsapp-preview").innerText = text;
+        }
+
+        // Calculadora de Estoque e Faturamento
+        function calculateFinancials() {
+            const suvCount = parseInt(document.getElementById("calc-suv").value) || 0;
+            const sedanCount = parseInt(document.getElementById("calc-sedan").value) || 0;
+            const conversion = (parseInt(document.getElementById("calc-conversion").value) || 0) / 100;
+
+            const suvAvg = parseFloat(document.getElementById("calc-suv-value").value) || 0;
+            const sedanAvg = parseFloat(document.getElementById("calc-sedan-value").value) || 0;
+
+            const totalCars = suvCount + sedanCount;
+            const estimatedUnitsSold = totalCars * conversion;
+            
+            // Cálculo do faturamento proporcional do estoque
+            const totalStockValue = (suvCount * suvAvg) + (sedanCount * sedanAvg);
+            const rawEstimatedRevenue = totalStockValue * conversion;
+
+            // Formatação Monetária
+            const formatCurrency = (val) => {
+                return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val);
+            };
+
+            // Atualizar UI
+            document.getElementById("calc-total-cars").innerText = `${totalCars} ${totalCars === 1 ? 'Carro' : 'Carros'}`;
+            document.getElementById("calc-sales-target").innerText = `${estimatedUnitsSold.toFixed(1)} ${estimatedUnitsSold === 1 ? 'Unidade' : 'Unidades'}`;
+            document.getElementById("calc-revenue").innerText = formatCurrency(rawEstimatedRevenue);
+        }
+
+        // Mostrar Notificação Flutuante
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById("copy-toast");
+            const toastMsg = document.getElementById("toast-message");
+            
+            toastMsg.innerText = message;
+            
+            if (isSuccess) {
+                toast.className = "fixed bottom-5 right-5 bg-emerald-600 text-white text-sm font-bold px-4 py-3 rounded-2xl shadow-xl border border-emerald-500 transition-all opacity-100 translate-y-0 z-50 flex items-center gap-2";
+            } else {
+                toast.className = "fixed bottom-5 right-5 bg-red-600 text-white text-sm font-bold px-4 py-3 rounded-2xl shadow-xl border border-red-500 transition-all opacity-100 translate-y-0 z-50 flex items-center gap-2";
+            }
+
+            setTimeout(() => {
+                toast.className = "fixed bottom-5 right-5 bg-emerald-600 text-white text-sm font-bold px-4 py-3 rounded-2xl shadow-xl border border-emerald-500 transition-all opacity-0 translate-y-10 pointer-events-none z-50 flex items-center gap-2";
+            }, 3000);
+        }
+
+        // Função para Copiar WhatsApp
+        function copyToClipboard() {
+            const textToCopy = document.getElementById("whatsapp-preview").innerText;
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            tempTextArea.setSelectionRange(0, 99999);
+            
+            try {
+                document.execCommand('copy');
+                showToast("Script do WhatsApp copiado com sucesso!");
+            } catch (err) {
+                console.error("Erro ao copiar: ", err);
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Copiar resposta da IA
+        function copyAIResult() {
+            const textToCopy = document.getElementById("ai-response-text").innerText;
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            tempTextArea.setSelectionRange(0, 99999);
+            
+            try {
+                document.execCommand('copy');
+                showToast("Ideia da IA copiada com sucesso!");
+            } catch (err) {
+                console.error("Erro ao copiar: ", err);
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Função de Retry com Exponential Backoff para Chamadas da API Gemini
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return await response.json();
+                } catch (e) {
+                    // Fail silently durante tentativas de retry
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.");
+        }
+
+        // Integração Real com Gemini API para o Assistente de IA da Campanha
+        async function askAI() {
+            const query = document.getElementById("ai-query").value.trim();
+            if (!query) {
+                showToast("Por favor, digite alguma pergunta ou tema antes de gerar!", false);
+                return;
+            }
+
+            const btn = document.getElementById("btn-ask-ai");
+            const responseBox = document.getElementById("ai-response-box");
+            const responseText = document.getElementById("ai-response-text");
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Planejando...`;
+            lucide.createIcons();
+
+            responseBox.classList.remove("hidden");
+            responseText.innerText = "A Inteligência Artificial está preparando a sua estratégia ideal, aguarde um momento...";
+
+            const systemPrompt = "Você é um especialista altamente renomado em marketing automotivo e estratégias comerciais de concessionárias de carros no Brasil. Ajude o lojista com ideias, respostas ou estratégias para a campanha 'Operação Pé na Estrada' (Campanha de Julho / Férias). Responda em português de forma clara, prática e muito focado em conversão e vendas.";
+            
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            try {
+                const data = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    responseText.innerText = text;
+                } else {
+                    responseText.innerText = "A IA não conseguiu gerar uma resposta adequada para essa pergunta. Tente refazer a pergunta de outra forma.";
+                }
+            } catch (err) {
+                console.error(err);
+                responseText.innerText = "Erro ao conectar com o serviço de IA. Verifique sua chave de acesso ou tente novamente em instantes.";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="sparkle" class="w-4 h-4"></i> Gerar Estratégia`;
+                lucide.createIcons();
+            }
+        }
+
+        // Função Auxiliar para converter PCM16 em arquivo WAV legível pelo navegador
+        function pcmToWav(pcmBase64, sampleRate = 24000) {
+            const byteCharacters = atob(pcmBase64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const buffer = new Uint8Array(byteNumbers).buffer;
+            
+            const wavHeader = new ArrayBuffer(44);
+            const view = new DataView(wavHeader);
+            
+            const writeString = (v, offset, str) => {
+                for (let i = 0; i < str.length; i++) {
+                    v.setUint8(offset + i, str.charCodeAt(i));
+                }
+            };
+            
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + buffer.byteLength, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, buffer.byteLength, true);
+            
+            const finalBuffer = new Uint8Array(wavHeader.byteLength + buffer.byteLength);
+            finalBuffer.set(new Uint8Array(wavHeader), 0);
+            finalBuffer.set(new Uint8Array(buffer), wavHeader.byteLength);
+            
+            return new Blob([finalBuffer], { type: 'audio/wav' });
+        }
+
+        // Integração de Áudio por IA (Gemini Text-to-Speech)
+        async function playTTS() {
+            const cliente = document.getElementById("input-cliente").value || "Carlos";
+            const whatsappTextRaw = document.getElementById("whatsapp-preview").innerText;
+            
+            // Filtragem simples dos asteriscos para o áudio ficar perfeito
+            const whatsappCleanText = whatsappTextRaw.replace(/\*/g, '');
+
+            const btn = document.getElementById("btn-play-tts");
+            const playerContainer = document.getElementById("tts-audio-player-container");
+            const player = document.getElementById("tts-audio-player");
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Gravando...`;
+            lucide.createIcons();
+
+            // Configuração do payload do modelo TTS do Gemini
+            const payload = {
+                contents: [{
+                    parts: [{
+                        text: `Fale de forma natural, profissional, animada e muito persuasiva, simulando um áudio direto do WhatsApp de um vendedor amigável para o cliente ${cliente}: ${whatsappCleanText}`
+                    }]
+                }],
+                generationConfig: {
+                    responseModalalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: {
+                                voiceName: "Kore" // Escolha da voz "Kore" que soa excelente e acolhedora
+                            }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+            try {
+                const data = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const base64Audio = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                if (base64Audio) {
+                    const audioBlob = pcmToWav(base64Audio, 24000);
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    player.src = audioUrl;
+                    
+                    playerContainer.classList.remove("hidden");
+                    player.play();
+                    showToast("Áudio de simulação gerado com sucesso!");
+                } else {
+                    showToast("Não foi possível gerar a simulação em áudio no momento.", false);
+                }
+            } catch (err) {
+                console.error("Erro no TTS: ", err);
+                showToast("Erro ao chamar o gerador de áudio da IA.", false);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="volume-2" class="w-4 h-4"></i> Ouvir Exemplo IA`;
+                lucide.createIcons();
+            }
+        }
+
+        // Executa ao inicializar a página
+        window.onload = function() {
+            updateScriptUI();
+            updateWhatsappScript();
+            calculateFinancials();
+        };
+    </script>
+</body>
+</html>
